@@ -6,7 +6,7 @@ function [E_midspan, E_ply_xy, S_ply_xy, E_ply_aligned, S_ply_aligned, E_therm_x
 %   DO NOT RUN THIS FUNCTION.
 %
 %   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
-%   Last modified 15-Dec-2026 07:21:27UTC
+%   Last modified 15-Dec-2026 07:21:27 UTC
 %
 
 %% - DO NOT EDIT BELOW LINE

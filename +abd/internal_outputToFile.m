@@ -9,7 +9,7 @@ function [SFAILRATIO_STRESS, SFAILRATIO_STRAIN, SFAILRATIO_HASHIN, SFAILRATIO_LA
 %   DO NOT RUN THIS FUNCTION.
 %
 %   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
-%   Last modified 15-Dec-2026 07:21:27UTC
+%   Last modified 15-Dec-2026 07:21:27 UTC
 %
 
 %% - DO NOT EDIT BELOW LINE
@@ -39,7 +39,7 @@ fprintf(fid, '*   File Exchange: 128914-layup-analysis-tool                     
 fprintf(fid, '*   GitHub: https://github.com/fsgeek91/Layup-Analysis-Tool/releases      *\n');
 fprintf(fid, '***************************************************************************\n\n');
 fprintf(fid, 'Layup Analysis Tool 5.2.1 on machine %s\nMATLAB version %s on %s\n\n', hostname(1.0:end - 1.0), version, computer);
-fprintf(fid, 'Copyright Louis Vallance 2026\nLast modified 15-Dec-2026 07:21:27UTC\n\n');
+fprintf(fid, 'Copyright Louis Vallance 2026\nLast modified 15-Dec-2026 07:21:27 UTC\n\n');
 fprintf(fid, 'ANALYSIS RESULTS GENERATED ON %s\n\n', upper(dateString));
 fprintf(fid, 'Job name:  %s\n', JOB_NAME);
 if isempty(JOB_DESCRIPTION) == false

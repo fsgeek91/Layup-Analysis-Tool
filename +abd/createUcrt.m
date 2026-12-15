@@ -11,7 +11,7 @@ function createUcrt(criterionName)
 %     OUTPUT_STRENGTH = {@<criterion-name>, ..};
 %
 %   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
-%   Last modified 15-Dec-2026 07:21:27UTC
+%   Last modified 15-Dec-2026 07:21:27 UTC
 %
 
 %% - DO NOT EDIT BELOW LINE
