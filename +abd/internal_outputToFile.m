@@ -1,6 +1,6 @@
 function [SFAILRATIO_STRESS, SFAILRATIO_STRAIN, SFAILRATIO_HASHIN, SFAILRATIO_LARC05, SFAILRATIO_UCRT] =...
     internal_outputToFile(dateString, outputLocation, outputStrength, nPlies, t_ply, theta, enableTensor, printTensor, S_ply_aligned, S_ply_xy, E_ply_aligned, E_ply_xy,...
-    E_therm_xy, E_hydro_xy, E_therm_aligned, E_hydro_aligned, ABD, symmetricAbd, EXT, EYT, GXYT, NUXYT, NUYXT, EXB, EYB, GXYB, NUXYB, NUYXB, MSTRS, TSAIH, HOFFMAN, TSAIW, AZZIT,...
+    E_therm_xy, E_hydro_xy, E_therm_aligned, E_hydro_aligned, ABD, symmetricAbd, moduliT, moduliB, MSTRS, TSAIH, HOFFMAN, TSAIW, AZZIT,...
     MSTRN, HSNFTCRT, HSNFCCRT, HSNMTCRT, HSNMCCRT, LARPFCRT, LARMFCRT, LARKFCRT, LARSFCRT, LARTFCRT, UCRT, noFailStress, noFailStrain, noHashin, noLaRC05, noUcrt, SECTION_POINTS,...
     outputPoints, plyBuffer, thickness, OUTPUT_ENVELOPE, ENVELOPE_MODE, outputApproximate, BEST_SEQUENCE, OUTPUT_OPTIMISED, OUTPUT_FIGURE, plyBuffer_sfailratio, axx, ayy, axy,...
     bxx, byy, bxy, E_midspan, OUTPUT_PLY, z_points, OPTIMISER_SETTINGS, CHUNK_SIZE, N_CHUNKS, EXECUTION_MODE, JOB_NAME, JOB_DESCRIPTION, isStrengthOutput, UCRT_MException)
@@ -8,8 +8,8 @@ function [SFAILRATIO_STRESS, SFAILRATIO_STRAIN, SFAILRATIO_HASHIN, SFAILRATIO_LA
 %
 %   DO NOT RUN THIS FUNCTION.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
-%   Last modified 09-Nov-2026 15:04:58 UTC
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
+%   Last modified 15-Dec-2026 07:21:27UTC
 %
 
 %% - DO NOT EDIT BELOW LINE
@@ -25,7 +25,8 @@ if ucrtFail == true
 end
 
 %% Open the results file and print the header
-fid = fopen([outputLocation, filesep, 'summary', '.log'], 'w+');
+logFile = fullfile(outputLocation, 'summary.log');
+fid = fopen(logFile, 'w+');
 
 % Get the user's machine name
 [~, hostname] = system('hostname');
@@ -37,8 +38,8 @@ fprintf(fid, '*                                                                 
 fprintf(fid, '*   File Exchange: 128914-layup-analysis-tool                             *\n');
 fprintf(fid, '*   GitHub: https://github.com/fsgeek91/Layup-Analysis-Tool/releases      *\n');
 fprintf(fid, '***************************************************************************\n\n');
-fprintf(fid, 'Layup Analysis Tool 5.2.0 on machine %s\nMATLAB version %s on %s\n\n', hostname(1.0:end - 1.0), version, computer);
-fprintf(fid, 'Copyright Louis Vallance 2026\nLast modified 09-Nov-2026 15:04:58 UTC\n\n');
+fprintf(fid, 'Layup Analysis Tool 5.2.1 on machine %s\nMATLAB version %s on %s\n\n', hostname(1.0:end - 1.0), version, computer);
+fprintf(fid, 'Copyright Louis Vallance 2026\nLast modified 15-Dec-2026 07:21:27UTC\n\n');
 fprintf(fid, 'ANALYSIS RESULTS GENERATED ON %s\n\n', upper(dateString));
 fprintf(fid, 'Job name:  %s\n', JOB_NAME);
 if isempty(JOB_DESCRIPTION) == false
@@ -126,18 +127,25 @@ end
 
 fprintf(fid, '\n===========================================================================\n');
 
-%% Print equivalent moduli (if applicable)
+%% Print equivalent moduli
+extFormat = 'EXT = %g\nEYT = %g\nGXYT = %g\nNUXYT = %g\nNUYXT = %g\n\n';
 if symmetricAbd == true
     % Equivalent extensional moduli
     fprintf(fid, '\nEquivalent extensional moduli:\n');
-    fprintf(fid, 'EXT = %g\nEYT = %g\nGXYT = %g\nNUXYT = %g\nNUYXT = %g\n\n', EXT, EYT, GXYT, NUXYT, NUYXT);
+    fprintf(fid, extFormat, moduliT);
 
     % Equivalent bending moduli
     fprintf(fid, 'Equivalent bending moduli:\n');
-    fprintf(fid, 'EXB = %g\nEYB = %g\nGXYB = %g\nNUXYB = %g\nNUYXB = %g\n', EXB, EYB, GXYB, NUXYB, NUYXB);
+    fprintf(fid, 'EXB = %g\nEYB = %g\nGXYB = %g\nNUXYB = %g\nNUYXB = %g\n', moduliB);
 else
-    % Print message about symmetric stacking sequences
-    fprintf(fid, '\nNote: The equivalent extensional and bending moduli are only printed for\nsymmetric laminate stacking sequences.\n');
+    % Extension-bending coupling makes the moduli dependent on restraint
+    fprintf(fid, '\nEquivalent extensional moduli (free to bend, M = 0):\n');
+    fprintf(fid, extFormat, moduliT(1.0, :));
+    fprintf(fid, 'Equivalent extensional moduli (held flat, kappa = 0):\n');
+    fprintf(fid, extFormat, moduliT(2.0, :));
+    fprintf(fid, 'Note: In-plane loads can bend or twist this layup. The moduli above\n');
+    fprintf(fid, 'use mid-plane strains and apply only to the stated restraints. Use the\n');
+    fprintf(fid, 'full ABD matrix for partial restraint or combined loading.\n');
 end
 
 fprintf(fid, '\n===========================================================================\n');
@@ -885,5 +893,5 @@ fprintf(fid, '\nEND OF FILE');
 fclose(fid);
 
 % Print notice to MATLAB command window
-fprintf('[NOTICE] Results have been written to:\n''%s''\n', [outputLocation,  filesep, 'analysis_results.txt']);
+fprintf('[NOTICE] Results have been written to:\n''%s''\n', logFile);
 end

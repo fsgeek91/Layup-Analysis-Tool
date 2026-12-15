@@ -3,8 +3,8 @@ function [T] = internal_getTableFromArray(VAR, TYPE)
 %
 %   DO NOT RUN THIS FUNCTION.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
-%   Last modified 09-Nov-2026 15:04:58 UTC
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
+%   Last modified 15-Dec-2026 07:21:27UTC
 %
 
 %% - DO NOT EDIT BELOW LINE
@@ -38,7 +38,11 @@ switch lower(TYPE)
         rowNames = {'EXX_0', 'EYY_0', 'EXY_0', 'KAPPA_XX', 'KAPPA_YY', 'KAPPA_XY'};
         varNames = "MIDSPAN";
     case 'moduli_eq_tension'
-        rowNames = {'MODULUS'};
+        if height(VAR) == 2.0
+            rowNames = {'FREE_TO_BEND', 'HELD_FLAT'};
+        else
+            rowNames = {'MODULUS'};
+        end
         varNames = ["E_X_T", "E_Y_T", "G_XY_T", "NU_XY_T", "NU_YX_T"];
     case 'moduli_eq_bending'
         rowNames = {'MODULUS'};

@@ -16,8 +16,8 @@ function [S] = main(settings)
 %   CC by-nc-sa 4.0 licenses, where applicable. Third-party source code is
 %   clearly indicated in its own subfolder.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
-%   Last modified 09-Nov-2026 15:04:58 UTC
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
+%   Last modified 15-Dec-2026 07:21:27UTC
 
 %% - DO NOT EDIT BELOW LINE
 %_______________________________________________________________________
@@ -269,19 +269,11 @@ else
     E_hydro_xy = [];    E_hydro_aligned = [];
 end
 
-%% DETERMINE IF ABD MATRIX IS SYMMETRIC
+%% CHECK FOR EXTENSION-BENDING COUPLING
 symmetricAbd = abd.internal_getSymmetry(ABD, tolerance);
 
 %% GET THE EQUIVALENT MODULI
-if symmetricAbd == true
-    [EXT, EYT, GXYT, NUXYT, NUYXT, EXB, EYB, GXYB, NUXYB, NUYXB] =...
-        ...
-    abd.internal_getModuli(t, ABD_INV);
-else
-    % Equivalent moduli are not calculated for unsymmetric layups
-    EXT = []; EYT = []; GXYT = []; NUXYT = []; NUYXT = []; EXB = [];
-    EYB = []; GXYB = []; NUXYB = []; NUYXB = [];
-end
+[moduliT, moduliB] = abd.internal_getModuli(t, ABD, ABD_INV, symmetricAbd);
 
 %% ROUND SMALL ABD VALUES TO ZERO
 ABD(abs(ABD) < tolerance) = 0.0;
@@ -408,14 +400,14 @@ end
 %% WRITE RESULTS TO A TEXT FILE
 [SFAILRATIO_STRESS, SFAILRATIO_STRAIN, SFAILRATIO_HASHIN, SFAILRATIO_LARC05, SFAILRATIO_UCRT] =...
     abd.internal_outputToFile(dateString, outputLocation, OUTPUT_STRENGTH, nPlies, t_ply, theta, enableTensor, printTensor, S_ply_aligned, S_ply_xy, E_ply_aligned, E_ply_xy,...
-    E_therm_xy, E_hydro_xy, E_therm_aligned, E_hydro_aligned, ABD, symmetricAbd, EXT, EYT, GXYT, NUXYT, NUYXT, EXB, EYB, GXYB, NUXYB, NUYXB, MSTRS, TSAIH, HOFFMAN, TSAIW, AZZIT,...
+    E_therm_xy, E_hydro_xy, E_therm_aligned, E_hydro_aligned, ABD, symmetricAbd, moduliT, moduliB, MSTRS, TSAIH, HOFFMAN, TSAIW, AZZIT,...
     MSTRN, HSNFTCRT, HSNFCCRT, HSNMTCRT, HSNMCCRT, LARPFCRT, LARMFCRT, LARKFCRT, LARSFCRT, LARTFCRT, UCRT, noFailStress, noFailStrain, noHashin, noLaRC05, noUcrt, SECTION_POINTS,...
     OUTPUT_PLY_POINTS, plyBuffer, thickness, OUTPUT_ENVELOPE, ENVELOPE_MODE, outputApproximate, BEST_SEQUENCE, OUTPUT_OPTIMISED, OUTPUT_FIGURE{1.0}, plyBuffer_sfailratio, axx,...
     ayy, axy, bxx, byy, bxy, E_midspan, OUTPUT_PLY, z_points, OPTIMISER_SETTINGS, CHUNK_SIZE, N_CHUNKS, EXECUTION_MODE, jobName, jobDescription, isStrengthOutput, UCRT_MException);
 
 %% COLLECT OUTPUT
-[S] = abd.internal_getOutputVars(ABD, Qij, Qt, E_midspan, E_ply_xy, E_ply_aligned, E_therm_xy, E_therm_aligned, E_hydro_xy, E_hydro_aligned, S_ply_xy, S_ply_aligned, EXT, EYT, GXYT,...
-    NUXYT, NUYXT, EXB, EYB, GXYB, NUXYB, NUYXB, MSTRS, SFAILRATIO_STRESS, TSAIH, HOFFMAN, TSAIW, AZZIT, MSTRN, SFAILRATIO_STRAIN, HSNFTCRT, SFAILRATIO_HASHIN, HSNFCCRT, HSNMTCRT,...
+[S] = abd.internal_getOutputVars(ABD, Qij, Qt, E_midspan, E_ply_xy, E_ply_aligned, E_therm_xy, E_therm_aligned, E_hydro_xy, E_hydro_aligned, S_ply_xy, S_ply_aligned, moduliT, moduliB,...
+    MSTRS, SFAILRATIO_STRESS, TSAIH, HOFFMAN, TSAIW, AZZIT, MSTRN, SFAILRATIO_STRAIN, HSNFTCRT, SFAILRATIO_HASHIN, HSNFCCRT, HSNMTCRT,...
     HSNMCCRT, LARPFCRT, SFAILRATIO_LARC05, LARMFCRT, LARKFCRT, LARSFCRT, LARTFCRT, UCRT, SFAILRATIO_UCRT, BEST_SEQUENCE, isStrengthOutput, outputLocation, settings, noFailStress,...
     noFailStrain, noHashin, noLaRC05, noUcrt);
 

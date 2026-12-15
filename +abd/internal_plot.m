@@ -3,8 +3,8 @@ classdef internal_plot < handle
 %
 %   DO NOT RUN THIS FUNCTION.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
-%   Last modified 09-Nov-2026 15:04:58 UTC
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
+%   Last modified 15-Dec-2026 07:21:27UTC
 %
 
 %% - DO NOT EDIT BELOW LINE

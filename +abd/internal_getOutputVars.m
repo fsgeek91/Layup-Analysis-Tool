@@ -1,13 +1,13 @@
-function [S] = internal_getOutputVars(ABD, Qij, Qt, E_midspan, E_ply_xy, E_ply_aligned, E_therm_xy, E_therm_aligned, E_hydro_xy, E_hydro_aligned, S_ply_xy, S_ply_aligned, EXT, EYT,...
-    GXYT, NUXYT, NUYXT, EXB, EYB, GXYB, NUXYB, NUYXB, MSTRS, SFAILRATIO_STRESS, TSAIH, HOFFMAN, TSAIW, AZZIT, MSTRN, SFAILRATIO_STRAIN, HSNFTCRT, SFAILRATIO_HASHIN, HSNFCCRT,...
+function [S] = internal_getOutputVars(ABD, Qij, Qt, E_midspan, E_ply_xy, E_ply_aligned, E_therm_xy, E_therm_aligned, E_hydro_xy, E_hydro_aligned, S_ply_xy, S_ply_aligned, moduliT, moduliB,...
+    MSTRS, SFAILRATIO_STRESS, TSAIH, HOFFMAN, TSAIW, AZZIT, MSTRN, SFAILRATIO_STRAIN, HSNFTCRT, SFAILRATIO_HASHIN, HSNFCCRT,...
     HSNMTCRT, HSNMCCRT, LARPFCRT, SFAILRATIO_LARC05, LARMFCRT, LARKFCRT, LARSFCRT, LARTFCRT, UCRT, SFAILRATIO_UCRT, BEST_SEQUENCE, isStrengthOutput, outputLocation, settings,...
     noFailStress, noFailStrain, noHashin, noLaRC05, noUcrt)
 %   Collect variables for output.
 %
 %   DO NOT RUN THIS FUNCTION.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
-%   Last modified 09-Nov-2026 15:04:58 UTC
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
+%   Last modified 15-Dec-2026 07:21:27UTC
 %
 %#ok<*NASGU>
 
@@ -44,11 +44,9 @@ else
 end
 
 %% Equivalent extension/bending moduli
-if isempty(EXT) == false
-    EQ_MODULI = {abd.internal_getTableFromArray([EXT, EYT, GXYT, NUXYT, NUYXT], 'moduli_eq_tension'), abd.internal_getTableFromArray([EXB, EYB, GXYB, NUXYB, NUYXB],...
-        'moduli_eq_bending')};
-else
-    EQ_MODULI = [];
+EQ_MODULI = {abd.internal_getTableFromArray(moduliT, 'moduli_eq_tension'), []};
+if isempty(moduliB) == false
+    EQ_MODULI{2.0} = abd.internal_getTableFromArray(moduliB, 'moduli_eq_bending');
 end
 
 %% Failure/damage initiation

@@ -28,7 +28,8 @@
 %   - Induced midspan strains and curvatures
 %   - X-Y stresses and strains based on specified forces and moments
 %   - Ply stresses and strains based on specified forces and moments
-%   - Equivalent extensional and bending moduli (symmetric layups only)
+%   - Equivalent extensional moduli for all layups
+%   - Equivalent bending moduli for layups without extension-bending coupling
 %   - Stress and strain-based failure criterion:
 %     - Maximum Stress, Tsai-Hill, 2D Hoffman, Tsai-Wu, Azzi-Tsai-Hill,
 %       Maximum Strain
@@ -478,15 +479,20 @@
 %   STRESS.TENSOR_PLY is a 3xn table of the ply stresses in ply (1-2)
 %   coordinates.
 %
-%   EQ_MODULI. A 1x2 cell array of the equivalent moduli in tension and
-%   bending.
+%   EQ_MODULI. A 1x2 cell array of equivalent extensional and bending
+%   moduli. The coupling matrix B determines which results are reported.
 %
-%   EQ_MODULI(1) = EXT, EYT, GXYT, NUXYT, NUYXT.
+%   EQ_MODULI{1} contains E_X_T, E_Y_T, G_XY_T, NU_XY_T and NU_YX_T.
+%   For B = 0, the two restraint conditions give the same values and
+%   are reported in a single row (MODULUS). Otherwise, the table has
+%   two rows based on the mid-plane strains under in-plane loading.
 %
-%   EQ_MODULI(2) = EXB, EYB, GXYB, NUXYB, NUYXB.
+%   FREE_TO_BEND assumes zero bending and twisting moments (M = 0).
+%   HELD_FLAT assumes zero bending and twisting curvatures (kappa = 0).
+%   Use the full ABD matrix for partial restraint or combined loading.
 %
-%   Note: The equivalent moduli are only calculated for symmetric
-%   laminate stacking sequences.
+%   EQ_MODULI{2} contains E_X_B, E_Y_B, G_XY_B, NU_XY_B and NU_YX_B
+%   for B = 0 and is empty for coupled layups.
 %
 %   CFAILURE. A structure containing the failure/damage initiation measure
 %   components for all section points.
@@ -576,5 +582,5 @@
 %   CC by-nc-sa 4.0 licenses, where applicable. Third-party source code is
 %   clearly indicated in its own subfolder.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
-%   Last modified 09-Nov-2026 15:04:58 UTC
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
+%   Last modified 15-Dec-2026 07:21:27UTC

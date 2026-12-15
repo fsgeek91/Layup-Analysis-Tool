@@ -6,7 +6,7 @@ function [] = validate_optimisation_symmetry()
 %
 %   Existing parallel pool settings apply. No analysis files are written.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
 %
 %% - DO NOT EDIT BELOW LINE
 %__________________________________________________________________________

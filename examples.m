@@ -26,19 +26,19 @@
 %
 %   See also abd.main, user_definitions.
 %
-%   Layup Analysis Tool 5.2.0 Copyright Louis Vallance 2026
-%   Last modified 09-Nov-2026 15:04:58 UTC
+%   Layup Analysis Tool 5.2.1 Copyright Louis Vallance 2026
+%   Last modified 15-Dec-2026 07:21:27UTC
 %
 %==========================================================================
 %__________________________________________________________________________
 %   USE CASE I - Stiffness calculation only (ABD matrix output):
 %
-%   ABD calculation of a 0.1mm thick UD [45(1)/90(1)] layup; return ABD
-%   matrix and its inverse:
+%   ABD calculation for a UD [45(1)/90(1)] layup with 0.1mm plies.
+%   EQ_MODULI{1} gives the extensional moduli free to bend and held flat.
 [~] = abd.main(struct(...
     'job_name', 'Use Case Ia',...                                           % Job name
-    'job_description', sprintf(['ABD calculation of a 0.1mm thick UD [',... % Job description
-    '45(1)/90(1)] layup;\nreturn ABD matrix and its inverse']),...
+    'job_description', sprintf(['ABD calculation for a UD [45(1)/90(1)]',... % Job description
+    ' layup with 0.1mm plies\nReturn ABD matrix, its inverse and both sets of extensional moduli']),...
     'material', {[2e5, 7e4, 5e3, 0.3, 1e-5, 1e-5, 2e-3, 2e-3]},...          % Mechanical material properties
     'stacking_sequence', [45, 90],...                                       % Stacking sequence
     'ply_thickness', 0.1,...                                                % Ply thickness values                                   
